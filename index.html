@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini E-Learning Platform</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 1.5em 0;
+      font-size: 1.8em;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 1em;
+    }
+
+    .course-list,
+    .course-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2em;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1em 1.5em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .course-card h3 {
+      margin: 0.2em 0;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 0.6em 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+      transform: translateY(-2px);
+    }
+
+    .back-btn {
+      background-color: #95a5a6;
+      margin-bottom: 1em;
+    }
+
+    .back-btn:hover {
+      background-color: #7f8c8d;
+    }
+
+    .lesson {
+      background: #ecf0f1;
+      padding: 0.8em 1em;
+      border-radius: 8px;
+      margin-bottom: 0.5em;
+    }
+
+    .completed {
+      color: green;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Mini E-Learning Platform</header>
+
+  <main>
+    <div id="content"></div>
+  </main>
+
+  <script>
+    // ----- COURSE DATA -----
+    const courses = [
+      {
+        id: 1,
+        title: "HTML Fundamentals",
+        description: "Learn the basics of HTML and build your first web page.",
+        lessons: ["Introduction to HTML", "Tags and Elements", "Links and Images", "Building a Simple Page"],
+        completed: false,
+      },
+      {
+        id: 2,
+        title: "CSS for Beginners",
+        description: "Style your web pages beautifully using CSS.",
+        lessons: ["Selectors and Properties", "Colors and Fonts", "Box Model", "Flexbox and Grid"],
+        completed: false,
+      },
+      {
+        id: 3,
+        title: "JavaScript Essentials",
+        description: "Add interactivity to your website using JavaScript.",
+        lessons: ["Variables and Data Types", "Functions", "DOM Manipulation", "Events and Interaction"],
+        completed: false,
+      },
+    ];
+
+    const content = document.getElementById("content");
+
+    // ----- DISPLAY COURSE LIST -----
+    function showCourseList() {
+      content.innerHTML = `<div class="course-list">
+        ${courses
+          .map(
+            (course) => `
+          <div class="course-card" onclick="showCourseDetail(${course.id})">
+            <h3>${course.title}</h3>
+            <p>${course.description}</p>
+            <p>Status: <span class="${course.completed ? "completed" : ""}">
+              ${course.completed ? "Completed ✅" : "In Progress"}
+            </span></p>
+          </div>
+        `
+          )
+          .join("")}
+      </div>`;
+    }
+
+    // ----- DISPLAY COURSE DETAIL -----
+    function showCourseDetail(id) {
+      const course = courses.find((c) => c.id === id);
+      const progress = course.completed ? "✅ Completed" : "In Progress";
+
+      content.innerHTML = `
+        <div class="course-detail">
+          <button class="back-btn" onclick="showCourseList()">← Back to Courses</button>
+          <h2>${course.title}</h2>
+          <p>${course.description}</p>
+          <h4>Lessons:</h4>
+          ${course.lessons.map((lesson) => `<div class="lesson">${lesson}</div>`).join("")}
+          <p><strong>Progress:</strong> ${progress}</p>
+          <button onclick="markAsCompleted(${course.id})" ${
+        course.completed ? "disabled" : ""
+      }>
+            ${course.completed ? "Already Completed" : "Mark as Completed"}
+          </button>
+        </div>
+      `;
+    }
+
+    // ----- MARK COURSE AS COMPLETED -----
+    function markAsCompleted(id) {
+      const course = courses.find((c) => c.id === id);
+      if (course) {
+        course.completed = true;
+        showCourseDetail(id);
+      }
+    }
+
+    // Initialize view
+    showCourseList();
+  </script>
+</body>
+</html>
